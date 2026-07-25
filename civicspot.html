@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Case study: CivicSpot, a civic issue-reporting platform with AI photo verification, by Shreesh Dwivedi." />
+    <title>CivicSpot · Case Study · Shreesh Dwivedi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .contact-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .45);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px
+        }
+
+        .contact-modal-overlay.open {
+            display: flex
+        }
+
+        .contact-modal {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            padding: 34px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+            animation: modalPop 220ms cubic-bezier(.2, .9, .3, 1.3)
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(.92) translateY(6px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .contact-modal-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            padding-bottom: 18px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .contact-modal-head h3 {
+            font-size: 1.35rem;
+            margin: 0 0 6px
+        }
+
+        .contact-modal-head p {
+            font-size: .92rem;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            border: 1px solid var(--border-strong);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+            transition: background .18s ease, color .18s ease
+        }
+
+        .modal-close:hover {
+            background: var(--fg);
+            color: var(--bg)
+        }
+
+        .contact-modal .contact-row {
+            padding: 18px 0
+        }
+
+        .contact-modal .contact-row:first-of-type {
+            border-top: none
+        }
+
+        .contact-modal .contact-row:last-of-type {
+            border-bottom: none;
+            padding-bottom: 0
+        }
+
+        .contact-modal .cr-body h3 {
+            font-size: 1.02rem
+        }
+
+        .contact-modal .cr-body p {
+            font-size: .9rem
+        }
+    </style>
+</head>
+
+<body data-page="projects">
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <div class="layout">
+
+        <!-- ============ SIDEBAR ============ -->
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="index.html"><span class="signature">Shreesh</span></a>
+
+            <nav class="nav-group">
+                <div class="label">Menu</div>
+                <a class="nav-item" href="index.html"><span class="num">01</span> Home <span class="arrow">↗</span></a>
+                <a class="nav-item" href="about.html"><span class="num">02</span> About <span class="arrow">↗</span></a>
+                <a class="nav-item active" href="projects.html"><span class="num">03</span> Projects <span
+                        class="arrow">↗</span></a>
+                <a class="nav-item" href="experience.html"><span class="num">04</span> Experience <span
+                        class="arrow">↗</span></a>
+            </nav>
+
+            <nav class="nav-group">
+                <div class="label">Resources</div>
+                <a class="nav-item" href="trajectory.html"><span class="num">05</span> Trajectory <span
+                        class="arrow">↗</span></a>
+                <a class="nav-item" href="toolkit.html"><span class="num">06</span> Skills &amp; Toolkit <span
+                        class="arrow">↗</span></a>
+            </nav>
+
+            <nav class="nav-group">
+                <div class="label">Connect</div>
+                <a class="nav-item" href="mailto:dwivedishreesh8@gmail.com" data-contact-trigger><span
+                        class="num">07</span> Contact <span class="arrow">↗</span></a>
+                <a class="nav-item" href="https://www.linkedin.com/in/shreesh-dwivedi/" target="_blank"
+                    rel="noopener">LinkedIn <span class="arrow">↗</span></a>
+                <a class="nav-item" href="https://github.com/Shreesh8" target="_blank" rel="noopener">GitHub <span
+                        class="arrow">↗</span></a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle" id="themeToggle">
+                    <button data-theme-set="light" class="active">light</button>
+                    <button data-theme-set="dark">dark</button>
+                    <button data-theme-set="auto">auto</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ============ CONTENT ============ -->
+        <main class="content">
+            <div class="wrap">
+
+                <div class="topbar"><a href="projects.html">← Back to projects</a></div>
+
+                <section class="page-head">
+                    <span class="kicker mono">// case study</span>
+                    <h1>CivicSpot</h1>
+                    <p class="lede">A civic issue-reporting platform that lets citizens report and track city problems,
+                        with AI-verified photo evidence so reports can be trusted at a glance.</p>
+
+                    <div class="case-hero">
+                        <div class="tags"><span class="tag dev">Live</span><span class="tag">React · TypeScript ·
+                                Vite</span><span class="tag">Supabase</span><span class="tag">Google Vision API</span>
+                        </div>
+                        <div class="case-actions">
+                            <a class="cbtn" href="https://civicspot-app.vercel.app/" target="_blank" rel="noopener">View
+                                live ↗</a>
+                            <a class="cbtn" href="https://github.com/Shreesh8/CivicSpot" target="_blank"
+                                rel="noopener">GitHub ↗</a>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="case-shot">
+                    <img src="assets/civicspot-screenshot.png" alt="CivicSpot screenshot"
+                        style="width:100%; height:100%; object-fit:fill; border-radius:var(--radius);" />
+                </div>
+
+                <!-- QUICK FACTS -->
+                <section>
+                    <div class="section-head">
+                        <h2>The project, quickly</h2>
+                    </div>
+                    <div class="facts">
+                        <div class="fact"><span class="mono">// role</span>
+                            <p>Solo full-stack developer - design, frontend, backend, and deployment.</p>
+                        </div>
+                        <div class="fact"><span class="mono">// stack</span>
+                            <p>React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, and Radix UI on the frontend.</p>
+                        </div>
+                        <div class="fact"><span class="mono">// backend</span>
+                            <p>Supabase for Postgres, authentication, real-time subscriptions, and edge functions.</p>
+                        </div>
+                        <div class="fact"><span class="mono">// status</span>
+                            <p>Live and deployed on Vercel, with the database and edge functions on Supabase.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- THE PROBLEM -->
+                <section>
+                    <div class="section-head">
+                        <h2>The problem</h2>
+                    </div>
+                    <div class="prose">
+                        <p>Cities rely on citizens to flag problems like road damage, broken lighting, sanitation
+                            issues, and graffiti - but most reporting channels are slow, hard to verify, and easy to
+                            spam. A city can't act on a report if it can't trust the photo actually shows the issue
+                            described.</p>
+                        <p>I wanted to build something that solved both sides of that problem at once: make it
+                            effortless for a citizen to report an issue from their phone, and give city administrators a
+                            way to trust and triage what comes in without manually checking every submission.</p>
+                    </div>
+                </section>
+
+                <!-- HOW IT WORKS -->
+                <section>
+                    <div class="section-head">
+                        <h2>How it works</h2>
+                    </div>
+                    <div class="journey">
+                        <div class="j-card">
+                            <div class="j-body">
+                                <span class="mono">// verification</span>
+                                <h3>AI photo verification</h3>
+                                <p>Every uploaded photo is checked against the reported issue category using the Google
+                                    Vision API, so a "pothole" report can't be filed with an unrelated photo.</p>
+                            </div>
+                        </div>
+                        <div class="j-card">
+                            <div class="j-body">
+                                <span class="mono">// mapping</span>
+                                <h3>Interactive maps</h3>
+                                <p>Reports are geolocated automatically or placed manually, then plotted on an
+                                    interactive Google Maps view so patterns across a city are visible at a glance.</p>
+                            </div>
+                        </div>
+                        <div class="j-card">
+                            <div class="j-body">
+                                <span class="mono">// admin</span>
+                                <h3>Admin dashboard</h3>
+                                <p>Administrators triage reports by category, status, location, and date, update
+                                    priority, and track resolution progress from a single dashboard.</p>
+                            </div>
+                        </div>
+                        <div class="j-card">
+                            <div class="j-body">
+                                <span class="mono">// realtime</span>
+                                <h3>Auth &amp; live updates</h3>
+                                <p>Supabase handles email-verified authentication and real-time subscriptions, so a
+                                    citizen sees their report's status change the moment an admin updates it.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TECH STACK -->
+                <section class="tool-group">
+                    <div class="section-head">
+                        <h2>Tech stack</h2>
+                    </div>
+                    <div class="tool-grid">
+                        <div class="tchip"><img src="https://www.google.com/s2/favicons?domain=react.dev&sz=64" alt=""
+                                loading="lazy"> React 18</div>
+                        <div class="tchip"><img src="https://www.google.com/s2/favicons?domain=typescriptlang.org&sz=64"
+                                alt="" loading="lazy"> TypeScript</div>
+                        <div class="tchip"><img src="https://www.google.com/s2/favicons?domain=vitejs.dev&sz=64" alt=""
+                                loading="lazy"> Vite</div>
+                        <div class="tchip"><img src="https://www.google.com/s2/favicons?domain=tailwindcss.com&sz=64"
+                                alt="" loading="lazy"> Tailwind CSS</div>
+                        <div class="tchip skill">shadcn/ui</div>
+                        <div class="tchip skill">Radix UI</div>
+                        <div class="tchip"><img src="https://www.google.com/s2/favicons?domain=supabase.com&sz=64"
+                                alt="" loading="lazy"> Supabase</div>
+                        <div class="tchip"><img src="https://www.google.com/s2/favicons?domain=cloud.google.com&sz=64"
+                                alt="" loading="lazy"> Google Vision API</div>
+                        <div class="tchip"><img
+                                src="https://www.google.com/s2/favicons?domain=developers.google.com&sz=64" alt=""
+                                loading="lazy"> Google Maps API</div>
+                        <div class="tchip"><img src="https://www.google.com/s2/favicons?domain=vercel.com&sz=64" alt=""
+                                loading="lazy"> Vercel</div>
+                    </div>
+                </section>
+
+                <!-- WHAT I'D DO NEXT -->
+                <section>
+                    <div class="section-head">
+                        <h2>What I'd improve next</h2>
+                    </div>
+                    <div class="prose">
+                        <p>The Vision API check currently confirms a photo is plausible for the issue category, but it
+                            can't yet judge severity - a hairline crack and a collapsed road both pass the same check.
+                            Adding a severity score would let admins triage by urgency instead of just category and
+                            date.</p>
+                        <p>I'd also like to add offline-first report drafting, since the areas most likely to have civic
+                            issues (poor road conditions, damaged infrastructure) often have the weakest connectivity
+                            too.</p>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="footer-cta">
+                        <h2>Want to see it live?</h2>
+                        <p>The app is deployed and the code is public - both are one click away.</p>
+                        <a class="btn btn-primary" href="https://civicspot-app.vercel.app/" target="_blank"
+                            rel="noopener">Open CivicSpot →</a>
+                    </div>
+                    <div class="foot-meta"><span class="mono">© 2026 Shreesh Dwivedi</span><span class="mono">designed
+                            &amp; built with curiosity.</span></div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    <div class="contact-modal-overlay" id="contactModal">
+        <div class="contact-modal">
+            <div class="contact-modal-head">
+                <div>
+                    <h3>Contact</h3>
+                    <p class="js-localtime">My local time: loading…</p>
+                </div>
+                <button class="modal-close" type="button" data-modal-close aria-label="Close">✕</button>
+            </div>
+            <div class="contact-row">
+                <div class="cr-body">
+                    <h3>Email</h3>
+                    <p>Always happy to help.</p>
+                </div>
+                <div class="cr-actions">
+                    <a class="cbtn" href="mailto:dwivedishreesh8@gmail.com"><svg viewBox="0 0 24 24" width="16"
+                            height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+                        </svg> Compose</a>
+                    <button class="cbtn" type="button" data-copy="dwivedishreesh8@gmail.com"><svg viewBox="0 0 24 24"
+                            width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="11" height="11" rx="2" />
+                            <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                        </svg> <span class="clabel">Copy</span></button>
+                </div>
+            </div>
+            <div class="contact-row">
+                <div class="cr-body">
+                    <h3>Stay in touch</h3>
+                    <p>I'm most responsive on LinkedIn.</p>
+                </div>
+                <div class="cr-socials">
+                    <a href="https://www.linkedin.com/in/shreesh-dwivedi/" target="_blank" rel="noopener"><span
+                            class="sicon li"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                                <path
+                                    d="M4.5 3.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM3 8.2h3V20H3zM9 8.2h2.85v1.6h.04c.4-.74 1.45-1.52 2.98-1.52 3.2 0 3.78 2.06 3.78 4.74V20h-3v-5.2c0-1.24-.02-2.84-1.74-2.84-1.74 0-2 1.35-2 2.75V20H9z" />
+                            </svg></span> LinkedIn</a>
+                    <a href="https://github.com/Shreesh8" target="_blank" rel="noopener"><span class="sicon gh"><svg
+                                viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                                <path
+                                    d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.5-1.1-4.5-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.5 5 .3.3.6.9.6 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2z" />
+                            </svg></span> GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

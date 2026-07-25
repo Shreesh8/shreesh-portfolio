@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Selected projects by Shreesh Dwivedi across AI, machine learning, data, and full-stack software." />
+  <title>Projects · Shreesh Dwivedi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .contact-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px
+    }
+
+    .contact-modal-overlay.open {
+      display: flex
+    }
+
+    .contact-modal {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      padding: 34px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+      animation: modalPop 220ms cubic-bezier(.2, .9, .3, 1.3)
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(.92) translateY(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0)
+      }
+    }
+
+    .contact-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .contact-modal-head h3 {
+      font-size: 1.35rem;
+      margin: 0 0 6px
+    }
+
+    .contact-modal-head p {
+      font-size: .92rem;
+      color: var(--muted);
+      margin: 0
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+      transition: background .18s ease, color .18s ease
+    }
+
+    .modal-close:hover {
+      background: var(--fg);
+      color: var(--bg)
+    }
+
+    .contact-modal .contact-row {
+      padding: 18px 0
+    }
+
+    .contact-modal .contact-row:first-of-type {
+      border-top: none
+    }
+
+    .contact-modal .contact-row:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0
+    }
+
+    .contact-modal .cr-body h3 {
+      font-size: 1.02rem
+    }
+
+    .contact-modal .cr-body p {
+      font-size: .9rem
+    }
+  </style>
+
+</head>
+
+<body data-page="projects">
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <div class="layout">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><span class="signature">Shreesh</span></a>
+
+      <nav class="nav-group">
+        <div class="label">Menu</div>
+        <a class="nav-item" href="index.html"><span class="num">01</span> Home <span class="arrow">↗</span></a>
+        <a class="nav-item" href="about.html"><span class="num">02</span> About <span class="arrow">↗</span></a>
+        <a class="nav-item active" href="projects.html"><span class="num">03</span> Projects <span
+            class="arrow">↗</span></a>
+        <a class="nav-item" href="experience.html"><span class="num">04</span> Experience <span
+            class="arrow">↗</span></a>
+      </nav>
+
+      <nav class="nav-group">
+        <div class="label">Resources</div>
+        <a class="nav-item" href="trajectory.html"><span class="num">05</span> Trajectory <span
+            class="arrow">↗</span></a>
+        <a class="nav-item" href="toolkit.html"><span class="num">06</span> Skills &amp; Toolkit <span
+            class="arrow">↗</span></a>
+      </nav>
+
+      <nav class="nav-group">
+        <div class="label">Connect</div>
+        <a class="nav-item" href="mailto:dwivedishreesh8@gmail.com" data-contact-trigger><span class="num">07</span>
+          Contact <span class="arrow">↗</span></a>
+        <a class="nav-item" href="https://www.linkedin.com/in/shreesh-dwivedi/" target="_blank" rel="noopener">LinkedIn
+          <span class="arrow">↗</span></a>
+        <a class="nav-item" href="https://github.com/Shreesh8" target="_blank" rel="noopener">GitHub <span
+            class="arrow">↗</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="theme-toggle" id="themeToggle">
+          <button data-theme-set="light" class="active">light</button>
+          <button data-theme-set="dark">dark</button>
+          <button data-theme-set="auto">auto</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ CONTENT ============ -->
+    <main class="content">
+      <div class="wrap">
+
+        <div class="topbar">Press <kbd>1</kbd> to <kbd>7</kbd> to jump to any page.</div>
+
+        <section class="page-head">
+          <span class="kicker mono">// projects</span>
+          <h1>Selected work</h1>
+          <p class="lede">A selection of full-stack, AI, ML, and data projects. Each began with a practical problem and
+            ended with something testable, useful, and ready to improve.</p>
+        </section>
+
+        <section>
+          <div class="pgrid pgrid-catalog">
+
+            <a class="pcard" href="experience.html">
+              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="180" fill="#101019" />
+                  <circle cx="90" cy="70" r="60" fill="#5b6cff" />
+                  <path d="M90 10a60 60 0 0 1 0 120z" fill="#8f9bff" />
+                  <circle cx="220" cy="120" r="46" fill="#22c3a6" />
+                  <path d="M220 74a46 46 0 0 1 0 92z" fill="#6fe3cf" />
+                  <circle cx="280" cy="45" r="24" fill="#f2c94c" />
+                </svg></div>
+              <div class="pbody">
+                <div class="tags"><span class="tag">RAG</span><span class="tag">Computer vision</span><span
+                    class="tag dev">Internship</span></div>
+                <h3>Applied AI at QuantAI</h3>
+                <p>Data Science internship in Auckland, NZ. Built RAG pipelines, a YOLOv8-based video analytics system,
+                  and a sales analytics dashboard for a live client engagement.</p>
+                <div class="metrics-list"><span>RAG pipelines</span><span>YOLOv8 analytics</span><span>BI
+                    dashboards</span></div>
+              </div>
+            </a>
+
+            <a class="pcard" href="civicspot.html">
+              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="180" fill="#0d1a12" />
+                  <circle cx="70" cy="60" r="56" fill="#2ecc71" />
+                  <path d="M70 4a56 56 0 0 1 0 112z" fill="#7be5a4" />
+                  <circle cx="210" cy="120" r="60" fill="#16a085" />
+                  <path d="M210 60a60 60 0 0 1 0 120z" fill="#63dcc0" />
+                  <circle cx="285" cy="48" r="28" fill="#f1c40f" />
+                </svg></div>
+              <div class="pbody">
+                <div class="tags"><span class="tag">React</span><span class="tag">Supabase</span><span
+                    class="tag dev">Full-stack</span></div>
+                <h3>CivicSpot</h3>
+                <p>A civic issue-reporting platform that lets citizens report and track city problems with AI-verified
+                  photo evidence, an interactive map, and an admin dashboard.</p>
+                <div class="metrics-list"><span>Photo verification</span><span>Interactive map</span><span>Admin
+                    dashboard</span></div>
+              </div>
+            </a>
+
+            <a class="pcard" href="querify.html">
+              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="180" fill="#101225" />
+                  <circle cx="80" cy="90" r="58" fill="#3b82f6" />
+                  <path d="M80 32a58 58 0 0 1 0 116z" fill="#93c5fd" />
+                  <circle cx="215" cy="55" r="42" fill="#8b5cf6" />
+                  <path d="M215 13a42 42 0 0 1 0 84z" fill="#c4b5fd" />
+                  <circle cx="260" cy="140" r="30" fill="#22d3ee" />
+                </svg></div>
+              <div class="pbody">
+                <div class="tags"><span class="tag">FastAPI</span><span class="tag">Groq</span><span
+                    class="tag dev">Deploying</span></div>
+                <h3>Querify</h3>
+                <p>An AI-powered BI platform that turns CSV/XLSX uploads into dashboards, forecasts, and
+                  natural-language queries. No SQL required.</p>
+                <div class="metrics-list"><span>NL querying</span><span>Anomaly detection</span><span>Forecasting</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="pcard" href="llama3-qa-system.html">
+              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="180" fill="#1a1210" />
+                  <circle cx="80" cy="100" r="58" fill="#ff7a45" />
+                  <path d="M80 42a58 58 0 0 1 0 116z" fill="#ffab85" />
+                  <circle cx="210" cy="60" r="44" fill="#eb5757" />
+                  <path d="M210 16a44 44 0 0 1 0 88z" fill="#ff8a8a" />
+                  <circle cx="270" cy="140" r="26" fill="#f2c94c" />
+                </svg></div>
+              <div class="pbody">
+                <div class="tags"><span class="tag">LLMs</span><span class="tag">FAISS</span><span class="tag dev">Local
+                    / offline</span></div>
+                <h3>Local Llama 3 8B Q&amp;A System</h3>
+                <p>Offline RAG-powered Q&amp;A and summarisation built with a quantized Llama 3 8B model, FAISS vector
+                  retrieval, and local inference - evaluated with structured answer validation and a 25+ test pipeline
+                  suite.</p>
+                <div class="metrics-list"><span>FAISS retrieval</span><span>4-bit NF4 quantized</span><span><b>~38</b>
+                    tok/s on RTX 3090</span></div>
+              </div>
+            </a>
+
+            <a class="pcard" href="sentiment-spark.html">
+              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="180" fill="#12121e" />
+                  <circle cx="70" cy="70" r="52" fill="#f472b6" />
+                  <path d="M70 18a52 52 0 0 1 0 104z" fill="#fbcfe8" />
+                  <circle cx="200" cy="130" r="58" fill="#a855f7" />
+                  <path d="M200 72a58 58 0 0 1 0 116z" fill="#d8b4fe" />
+                  <circle cx="275" cy="55" r="30" fill="#facc15" />
+                </svg></div>
+              <div class="pbody">
+                <div class="tags"><span class="tag">Firecrawl</span><span class="tag">Supabase</span><span
+                    class="tag dev">Not deployed</span></div>
+                <h3>Sentiment Spark</h3>
+                <p>An AI sentiment-analysis tool for pasted text or any web-page URL, scraping YouTube, Reddit, blogs,
+                  and news via Firecrawl.</p>
+                <div class="metrics-list"><span>Sentence breakdown</span><span>Keyword
+                    extraction</span><span>Summary</span></div>
+              </div>
+            </a>
+
+            <a class="pcard" href="video-detection.html">
+              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="180" fill="#0c1a1a" />
+                  <circle cx="75" cy="90" r="56" fill="#14b8a6" />
+                  <path d="M75 34a56 56 0 0 1 0 112z" fill="#5eead4" />
+                  <circle cx="210" cy="55" r="40" fill="#0ea5e9" />
+                  <path d="M210 15a40 40 0 0 1 0 80z" fill="#7dd3fc" />
+                  <circle cx="265" cy="135" r="28" fill="#fbbf24" />
+                </svg></div>
+              <div class="pbody">
+                <div class="tags"><span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span
+                    class="tag dev">Full-stack</span></div>
+                <h3>Video Detection</h3>
+                <p>A full-stack video analytics app that detects objects in uploaded videos and infers the activity
+                  taking place, tuned through frame sampling and confidence thresholding.</p>
+                <div class="metrics-list"><span>Object detection</span><span>Activity inference</span><span>React +
+                    Material UI</span></div>
+              </div>
+            </a>
+
+          </div>
+        </section>
+
+        <section class="contact compact-contact">
+          <div class="section-head">
+            <h2>Contact</h2>
+          </div>
+          <div class="contact-row">
+            <div class="cr-body">
+              <h3>Have an AI problem worth solving?</h3>
+              <p>For roles, projects, and thoughtful conversations.</p>
+            </div>
+            <div class="cr-actions">
+              <a class="cbtn" href="mailto:dwivedishreesh8@gmail.com">Email</a>
+              <a class="cbtn" href="https://www.linkedin.com/in/shreesh-dwivedi/" target="_blank"
+                rel="noopener">LinkedIn</a>
+              <a class="cbtn" href="https://github.com/Shreesh8" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+          <div class="foot-meta"><span class="mono">© 2026 Shreesh Dwivedi</span><span class="mono">designed &amp; built
+              with curiosity.</span></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+  <div class="contact-modal-overlay" id="contactModal">
+    <div class="contact-modal">
+      <div class="contact-modal-head">
+        <div>
+          <h3>Contact</h3>
+          <p class="js-localtime">My local time: loading…</p>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="Close">✕</button>
+      </div>
+      <div class="contact-row">
+        <div class="cr-body">
+          <h3>Email</h3>
+          <p>Always happy to help.</p>
+        </div>
+        <div class="cr-actions">
+          <a class="cbtn" href="mailto:dwivedishreesh8@gmail.com"><svg viewBox="0 0 24 24" width="16" height="16"
+              fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+            </svg> Compose</a>
+          <button class="cbtn" type="button" data-copy="dwivedishreesh8@gmail.com"><svg viewBox="0 0 24 24" width="16"
+              height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+            </svg> <span class="clabel">Copy</span></button>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="cr-body">
+          <h3>Stay in touch</h3>
+          <p>I'm most responsive on LinkedIn.</p>
+        </div>
+        <div class="cr-socials">
+          <a href="https://www.linkedin.com/in/shreesh-dwivedi/" target="_blank" rel="noopener"><span
+              class="sicon li"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                <path
+                  d="M4.5 3.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM3 8.2h3V20H3zM9 8.2h2.85v1.6h.04c.4-.74 1.45-1.52 2.98-1.52 3.2 0 3.78 2.06 3.78 4.74V20h-3v-5.2c0-1.24-.02-2.84-1.74-2.84-1.74 0-2 1.35-2 2.75V20H9z" />
+              </svg></span> LinkedIn</a>
+          <a href="https://github.com/Shreesh8" target="_blank" rel="noopener"><span class="sicon gh"><svg
+                viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                <path
+                  d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.5-1.1-4.5-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.5 5 .3.3.6.9.6 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2z" />
+              </svg></span> GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
